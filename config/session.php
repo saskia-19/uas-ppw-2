@@ -86,7 +86,7 @@ return [
     |
     */
 
-    'table' => env('SESSION_TABLE', 'sessions'),
+    'table' => env('SESSION_TABLE', 'saskia_541595_sessions'),
 
     /*
     |--------------------------------------------------------------------------

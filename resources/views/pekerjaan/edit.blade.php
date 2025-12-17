@@ -3,6 +3,7 @@
 @section('menupekerjaan', 'underline decoration-4 underline-offset-7')
 @section('content')
     <section class="p-4 bg-white rounded-lg min-h-[50vh]">
+        @include('components.alert')
         <h1 class="text-3xl font-bold text-[#C0392B] mb-6 text-center">Pekerjaan</h1>
         <div class="mx-auto max-w-screen-xl">
             <form action="{{ route('pekerjaan.update', ['id' => $data->id]) }}" method="POST" class="space-y-4">

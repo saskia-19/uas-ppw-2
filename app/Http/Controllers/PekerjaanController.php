@@ -11,9 +11,16 @@ class PekerjaanController extends Controller
 {
     public function index(Request $request) {
         $keyword = $request->get('keyword');
-        $data = Pekerjaan::when($keyword, function ($query) use ($keyword) {
-            $query->where('nama', 'like', "%{$keyword}%")->orWhere('deskripsi', 'like', "%{$keyword}%");
-        })->get();
+    
+        $query = Pekerjaan::withCount('pegawai');  // TAMBAH withCount()
+        
+        if ($keyword) {
+            $query->where('nama', 'like', "%{$keyword}%")
+                ->orWhere('deskripsi', 'like', "%{$keyword}%");
+        }
+        
+        $data = $query->paginate(5);
+        
         return view('pekerjaan.index', compact('data'));
     }
 
@@ -66,7 +73,13 @@ class PekerjaanController extends Controller
     }
 
     public function destroy(Request $request) {
-        Pekerjaan::findOrFail($request->id)->delete();
-        return redirect()->route('pekerjaan.index')->with('success', 'Data terhapus');
+        $pekerjaan = Pekerjaan::findOrFail($request->id);
+        if ($pekerjaan->delete()) {
+            return redirect()->route('pekerjaan.index')
+                ->with('success', 'Data pekerjaan berhasil dihapus!');  // TAMBAH INI
+        } else {
+            return redirect()->route('pekerjaan.index')
+                ->with('error', 'Gagal menghapus data!');
+        }
     }
 }
